@@ -8,6 +8,8 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y \
     curl \
     git \
+    wget \
+    mc \
     build-essential \
     procps \
     sudo \
@@ -33,10 +35,10 @@ RUN /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/instal
 ENV PATH="/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:${PATH}"
 
 # Install opencode
-RUN brew install opencode
+RUN brew install anomalyco/tap/opencode
+
+# Install ollama
+RUN brew install ollama
 
 # Set working directory for the opencode tool
 WORKDIR /work
-
-# Start ttyd and provide access to bash
-CMD ["ttyd", "bash"]
