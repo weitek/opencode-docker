@@ -1,0 +1,14 @@
+services:
+  opencode:
+    build: .
+    image: opencode-docker:latest
+    container_name: opencode-container
+    ports:
+      - "7681:7681"
+    volumes:
+      - ./skills:/home/opencodeuser/skills
+      - ./work:/work
+    environment:
+      - PATH=/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/home/opencodeuser/.linuxbrew/bin:/home/opencodeuser/.linuxbrew/sbin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    working_dir: /work
+    restart: always
