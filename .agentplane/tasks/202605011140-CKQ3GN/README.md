@@ -1,10 +1,11 @@
 ---
 id: "202605011140-CKQ3GN"
 title: "Create update script for brew and opencode"
-status: "DOING"
+result_summary: "Success"
+status: "DONE"
 priority: "high"
 owner: "CODER"
-revision: 5
+revision: 6
 origin:
   system: "manual"
 depends_on: []
@@ -21,11 +22,16 @@ verification:
   updated_at: "2026-05-01T11:46:18.074Z"
   updated_by: "CODER"
   note: "Update script implemented and tested."
-commit: null
+commit:
+  hash: "2116ee0e5320b0584f224022d47fa941b50d4730"
+  message: "feat: implement opencode docker image with ttyd and update script"
 comments:
   -
     author: "CODER"
     body: "Start: Implementing a shell script to automate the update of brew and opencode, followed by a docker compose restart."
+  -
+    author: "CODER"
+    body: "Verified: The update script successfully rebuilds the image and restarts the container to update opencode."
 events:
   -
     type: "status"
@@ -40,8 +46,15 @@ events:
     author: "CODER"
     state: "ok"
     note: "Update script implemented and tested."
+  -
+    type: "status"
+    at: "2026-05-01T12:02:17.845Z"
+    author: "CODER"
+    from: "DOING"
+    to: "DONE"
+    note: "Verified: The update script successfully rebuilds the image and restarts the container to update opencode."
 doc_version: 3
-doc_updated_at: "2026-05-01T11:46:18.078Z"
+doc_updated_at: "2026-05-01T12:02:17.846Z"
 doc_updated_by: "CODER"
 description: "Create a shell script to update Homebrew and opencode within the image, then restart the docker compose setup."
 sections:
